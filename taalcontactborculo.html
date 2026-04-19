@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stichting TaalContact Borculo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ── Reset & variables ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --groen:   #2d6a4f;
+      --groen2:  #40916c;
+      --licht:   #d8f3dc;
+      --wit:     #f9fbf8;
+      --tekst:   #1b2e24;
+      --grijs:   #6b7c6e;
+      --rand:    #b7d9c4;
+      --accent:  #f4a261;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Source Sans 3', sans-serif;
+      background: var(--wit);
+      color: var(--tekst);
+      font-size: 17px;
+      line-height: 1.75;
+    }
+
+    /* ── Header ── */
+    header {
+      background: var(--groen);
+      color: #fff;
+      padding: 0 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 12px rgba(0,0,0,.25);
+    }
+
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      height: 68px;
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #fff;
+      text-decoration: none;
+      letter-spacing: .02em;
+      white-space: nowrap;
+    }
+    .logo span { color: var(--licht); }
+
+    /* Desktop nav */
+    nav { display: flex; gap: .1rem; }
+    nav a {
+      color: rgba(255,255,255,.88);
+      text-decoration: none;
+      font-size: .88rem;
+      font-weight: 600;
+      padding: .45rem .75rem;
+      border-radius: 6px;
+      transition: background .2s, color .2s;
+      white-space: nowrap;
+    }
+    nav a:hover, nav a.active {
+      background: rgba(255,255,255,.18);
+      color: #fff;
+    }
+
+    /* Hamburger (mobile) */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 6px;
+    }
+    .hamburger span {
+      display: block; width: 24px; height: 2px;
+      background: #fff; border-radius: 2px;
+      transition: all .3s;
+    }
+
+    /* Mobile nav overlay */
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      inset: 68px 0 0 0;
+      background: var(--groen);
+      z-index: 99;
+      flex-direction: column;
+      padding: 1.5rem;
+      gap: .5rem;
+      overflow-y: auto;
+    }
+    .mobile-nav.open { display: flex; }
+    .mobile-nav a {
+      color: #fff; text-decoration: none;
+      font-size: 1.05rem; font-weight: 600;
+      padding: .65rem 1rem;
+      border-radius: 8px;
+      transition: background .2s;
+    }
+    .mobile-nav a:hover { background: rgba(255,255,255,.15); }
+    .mobile-nav .sub { padding-left: 2rem; font-size: .95rem; opacity: .85; }
+
+    /* ── Hero banner ── */
+    .hero {
+      background: linear-gradient(135deg, var(--groen) 0%, var(--groen2) 100%);
+      color: #fff;
+      text-align: center;
+      padding: 5rem 2rem 4rem;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 700;
+      margin-bottom: .75rem;
+      line-height: 1.2;
+    }
+    .hero p {
+      font-size: 1.15rem;
+      opacity: .9;
+      max-width: 640px;
+      margin: 0 auto 2rem;
+    }
+    .hero-badges {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem;
+    }
+    .badge {
+      background: rgba(255,255,255,.2);
+      border: 1px solid rgba(255,255,255,.35);
+      border-radius: 999px;
+      padding: .35rem 1rem;
+      font-size: .85rem;
+      font-weight: 600;
+    }
+
+    /* ── Main layout ── */
+    main { max-width: 1100px; margin: 0 auto; padding: 0 1.5rem 4rem; }
+
+    /* ── Section blocks ── */
+    .sectie {
+      padding: 3.5rem 0 2rem;
+      border-bottom: 1px solid var(--rand);
+    }
+    .sectie:last-child { border-bottom: none; }
+
+    .sectie h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: var(--groen);
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+    }
+    .sectie h2 .icoon {
+      width: 38px; height: 38px;
+      background: var(--licht);
+      border-radius: 8px;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+
+    .sectie h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      color: var(--groen2);
+      margin: 1.75rem 0 .5rem;
+    }
+
+    .sectie p { margin-bottom: 1rem; color: var(--tekst); }
+    .sectie p:last-child { margin-bottom: 0; }
+
+    strong { color: var(--groen); }
+
+    /* ── Info-kaart grid ── */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+      margin-top: 1.5rem;
+    }
+    .info-kaart {
+      background: #fff;
+      border: 1px solid var(--rand);
+      border-radius: 12px;
+      padding: 1.4rem 1.5rem;
+      box-shadow: 0 2px 8px rgba(45,106,79,.06);
+    }
+    .info-kaart h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      color: var(--groen);
+      margin-bottom: .6rem;
+      border-bottom: 1px solid var(--rand);
+      padding-bottom: .4rem;
+    }
+    .info-kaart p, .info-kaart li {
+      font-size: .93rem;
+      color: var(--tekst);
+      margin-bottom: .3rem;
+    }
+    .info-kaart a { color: var(--groen2); }
+
+    /* ── Openingstijden ── */
+    .tijden {
+      background: var(--licht);
+      border-left: 4px solid var(--groen2);
+      border-radius: 0 10px 10px 0;
+      padding: 1rem 1.4rem;
+      margin: 1.25rem 0;
+      font-size: .96rem;
+    }
+    .tijden strong { display: block; margin-bottom: .25rem; }
+
+    /* ── Bestuur-kaarten ── */
+    .bestuur-grid {
+      display: flex; flex-wrap: wrap; gap: 1.2rem; margin-top: 1.5rem;
+    }
+    .bestuurder {
+      background: #fff;
+      border: 1px solid var(--rand);
+      border-radius: 12px;
+      padding: 1.2rem 1.6rem;
+      min-width: 200px;
+      flex: 1;
+      box-shadow: 0 2px 8px rgba(45,106,79,.06);
+    }
+    .bestuurder .rol {
+      font-size: .78rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: .08em;
+      color: var(--groen2); margin-bottom: .3rem;
+    }
+    .bestuurder .naam {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem; font-weight: 700;
+      color: var(--tekst);
+    }
+
+    /* ── ANBI-lijst ── */
+    .anbi-lijst {
+      list-style: none; counter-reset: anbi;
+      display: flex; flex-direction: column; gap: .7rem;
+      margin-top: 1rem;
+    }
+    .anbi-lijst li {
+      counter-increment: anbi;
+      display: flex; gap: 1rem;
+      background: #fff;
+      border: 1px solid var(--rand);
+      border-radius: 10px;
+      padding: .8rem 1.1rem;
+      font-size: .93rem;
+      box-shadow: 0 1px 4px rgba(45,106,79,.04);
+    }
+    .anbi-lijst li::before {
+      content: counter(anbi);
+      min-width: 28px; height: 28px;
+      background: var(--groen);
+      color: #fff;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: .82rem; flex-shrink: 0;
+      margin-top: .1rem;
+    }
+    .anbi-lijst a { color: var(--groen2); }
+
+    /* ── Formulieren ── */
+    .formulieren-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1rem; margin-top: 1.25rem;
+    }
+    .formulier-link {
+      display: flex; align-items: center; gap: .85rem;
+      background: #fff;
+      border: 1px solid var(--rand);
+      border-radius: 10px;
+      padding: 1rem 1.2rem;
+      text-decoration: none;
+      color: var(--tekst);
+      font-weight: 600;
+      font-size: .92rem;
+      transition: background .2s, border-color .2s, box-shadow .2s;
+      box-shadow: 0 1px 4px rgba(45,106,79,.05);
+    }
+    .formulier-link:hover {
+      background: var(--licht);
+      border-color: var(--groen2);
+      box-shadow: 0 3px 12px rgba(45,106,79,.12);
+    }
+    .formulier-link .pdf-icoon {
+      width: 36px; height: 36px;
+      background: #fee2d5;
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; flex-shrink: 0;
+    }
+    .formulier-link .ext {
+      font-size: .72rem; font-weight: 700;
+      color: var(--groen2); letter-spacing: .05em;
+      display: block; margin-top: .15rem;
+    }
+
+    /* ── Taalvragers talen ── */
+    .talen-grid {
+      display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem;
+    }
+    .taal-badge {
+      background: var(--licht);
+      border: 1px solid var(--groen2);
+      border-radius: 999px;
+      padding: .35rem 1rem;
+      font-size: .88rem; font-weight: 600;
+      color: var(--groen);
+    }
+
+    /* ── Contact info tabel ── */
+    .contact-tabel {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+      font-size: .93rem;
+    }
+    .contact-tabel tr { border-bottom: 1px solid var(--rand); }
+    .contact-tabel tr:last-child { border-bottom: none; }
+    .contact-tabel td {
+      padding: .6rem .5rem;
+      vertical-align: top;
+    }
+    .contact-tabel td:first-child {
+      color: var(--groen);
+      font-weight: 600;
+      width: 220px;
+      white-space: nowrap;
+    }
+    .contact-tabel a { color: var(--groen2); }
+
+    /* ── Footer ── */
+    footer {
+      background: var(--groen);
+      color: rgba(255,255,255,.75);
+      text-align: center;
+      padding: 2rem 1.5rem;
+      font-size: .85rem;
+      margin-top: 3rem;
+    }
+    footer a { color: rgba(255,255,255,.9); }
+
+    /* ── Responsive ── */
+    @media (max-width: 720px) {
+      nav { display: none; }
+      .hamburger { display: flex; }
+      .hero { padding: 3.5rem 1.25rem 3rem; }
+      .contact-tabel td:first-child { width: auto; white-space: normal; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══ HEADER ══ -->
+<header>
+  <div class="header-inner">
+    <a href="#welkom" class="logo">TaalContact <span>Borculo</span></a>
+    <nav>
+      <a href="#bestuur">Het Bestuur</a>
+      <a href="#welkom">Welkom</a>
+      <a href="#anbi">ANBI-status</a>
+      <a href="#taalvragers">Taalvragers</a>
+      <a href="#info">Informatie</a>
+      <a href="#formulieren">Formulieren</a>
+    </nav>
+    <div class="hamburger" onclick="toggleMenu()" aria-label="Menu openen">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile nav -->
+<div class="mobile-nav" id="mobileNav">
+  <a href="#bestuur" onclick="toggleMenu()">Het Bestuur</a>
+  <a href="#welkom" onclick="toggleMenu()">Welkom</a>
+  <a href="#anbi" onclick="toggleMenu()">ANBI-status</a>
+  <a href="#taalvragers" onclick="toggleMenu()">Taalvragers gezocht!</a>
+  <a href="#info" onclick="toggleMenu()">Algemene Informatie</a>
+  <a href="#formulieren" onclick="toggleMenu()">Formulieren</a>
+</div>
+
+<!-- ══ HERO ══ -->
+<div class="hero">
+  <h1>Stichting TaalContact Borculo</h1>
+  <p>Wij helpen mensen de Nederlandse taal en cultuur te leren — met ruim 35 gemotiveerde vrijwilligers, elke donderdag in Borculo.</p>
+  <div class="hero-badges">
+    <span class="badge">✅ ANBI-status</span>
+    <span class="badge">🤝 35+ vrijwilligers</span>
+    <span class="badge">📍 De Instuif, Borculo</span>
+    <span class="badge">📅 Elke donderdag</span>
+  </div>
+</div>
+
+<main>
+
+  <!-- ══ HET BESTUUR ══ -->
+  <section class="sectie" id="bestuur">
+    <h2><span class="icoon">👥</span> Het Bestuur</h2>
+    <p>Het dagelijkse bestuur van Stichting TaalContact Borculo bestaat uit drie personen:</p>
+    <div class="bestuur-grid">
+      <div class="bestuurder">
+        <div class="rol">Voorzitter</div>
+        <div class="naam">Jeroen Jorna</div>
+      </div>
+      <div class="bestuurder">
+        <div class="rol">Secretaris</div>
+        <div class="naam">Sylvia Franck</div>
+      </div>
+      <div class="bestuurder">
+        <div class="rol">Penningmeester</div>
+        <div class="naam">Lobke Rensink</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ WELKOM ══ -->
+  <section class="sectie" id="welkom">
+    <h2><span class="icoon">🌿</span> Welkom</h2>
+    <p>Welkom bij <strong>Stichting TaalContact Borculo!</strong> Wij zijn een stichting met ANBI-certificaat, met ruim 35 gemotiveerde vrijwilligers die zich belangeloos inzetten om Taalvragers op zo persoonlijk mogelijk wijze kennis te laten maken met de Nederlandse taal en cultuur.</p>
+
+    <p>Stichting TaalContact Borculo heeft een ANBI-status (Algemeen Nut Beogende Instelling).<br>
+    <strong>RSIN/Fiscaal nummer:</strong> 864477727<br>
+    <strong>KvK-nummer:</strong> 88016773</p>
+
+    <h3>Onze doelstelling</h3>
+    <p>Stichting TaalContact zet zich in om taalvaardigheid en integratie te bevorderen. We helpen mensen die moeite hebben met de Nederlandse taal door middel van taallessen, begeleiding en sociale activiteiten. Ons doel is om iedereen de kans te geven om volwaardig mee te doen in de samenleving. Jouw bijdrage als vrijwilliger is hierin van grote waarde!</p>
+
+    <h3>Locatie</h3>
+    <p>Stichting TaalContact Borculo is momenteel gehuisvest in Kerkelijk Centrum <strong>De Instuif</strong> van de Protestantse Gemeente De Wijngaard Borculo, <strong>Muraltplein 33A (7271 AT) te Borculo.</strong></p>
+    <p>Iedere donderdag (met uitzondering van de zomer- en kerstvakantie en eventuele feestdagen) houden wij taalbijeenkomsten in de grote zaal van De Instuif.</p>
+
+    <h3>Openingstijden en begeleiding</h3>
+    <p>De bijeenkomsten worden begeleid door onze Plus-Vrijwilligers. Zij heten de vrijwilligers en de taalvragers welkom, zorgen voor koffie of thee bij aanvang en koppelen beide partijen 1-op-1 of in kleine groepjes aan elkaar. Zij zijn jouw eerste aanspreekpunt voor vragen en ondersteuning.</p>
+
+    <div class="tijden">
+      <strong>🌅 Donderdagochtend 09:30 – 11:00 uur</strong>
+      Plus-Vrijwilligers: Geke Geesing en Joyce Hermans
+    </div>
+    <div class="tijden">
+      <strong>🌆 Donderdagavond 19:00 – 20:30 uur</strong>
+      Plus-Vrijwilligers: Marieke Reinderink en Lobke Rensink
+    </div>
+
+    <p>Kom gerust eens binnenlopen om koffie te drinken, mee te kijken en te ervaren hoe wij te werk gaan.</p>
+  </section>
+
+  <!-- ══ ANBI-STATUS ══ -->
+  <section class="sectie" id="anbi">
+    <h2><span class="icoon">📋</span> Op weg naar de ANBI-status</h2>
+    <p>Als Stichting TaalContact Borculo aangewezen wil worden als Algemeen Nut Beogende Instelling (ANBI), moet de instelling voldoen aan alle volgende voorwaarden:</p>
+
+    <ol class="anbi-lijst">
+      <li>De instelling moet volledig gericht zijn op het algemeen nut. Dit moet blijken uit de statutaire doelstelling en de voorgenomen activiteiten.</li>
+      <li>De instelling moet met nagenoeg geheel van al haar activiteiten het algemeen belang dienen (de <a href="https://www.belastingdienst.nl" target="_blank" rel="noopener">90%-eis</a>).</li>
+      <li>De instelling heeft geen winstoogmerk met het geheel van haar activiteiten die het algemeen belang dienen.</li>
+      <li>De instelling en de mensen die rechtstreeks bij de instelling betrokken zijn, voldoen aan de integriteitseisen.</li>
+      <li>Geen enkel natuurlijk persoon of rechtspersoon mag over het vermogen van de instelling beschikken alsof het zijn eigen vermogen is.</li>
+      <li>De instelling mag niet meer vermogen aanhouden dan redelijkerwijs nodig is voor het werk van de instelling (beperkt eigen vermogen).</li>
+      <li>De beloning voor beleidsbepalers is beperkt tot een onkostenvergoeding of minimale vacatiegelden.</li>
+      <li>De instelling heeft een actueel beleidsplan.</li>
+      <li>De instelling heeft een redelijke verhouding tussen beheerkosten en bestedingen.</li>
+      <li>Geld dat overblijft na opheffing wordt besteed aan een ANBI of vergelijkbare instelling.</li>
+      <li>De instelling voldoet aan de administratieve verplichtingen.</li>
+      <li>De instelling publiceert specifieke gegevens op een eigen of gemeenschappelijke website.</li>
+    </ol>
+
+    <p style="margin-top:1.25rem;">In de komende pagina's zullen alle voorwaarden zo duidelijk mogelijk worden beschreven en toegelicht. Deze aanvraag is ook een mooie gelegenheid om onze doelstellingen, visie en missie aan te scherpen en meer structuur en duidelijke communicatielijnen vast te stellen.</p>
+  </section>
+
+  <!-- ══ TAALVRAGERS ══ -->
+  <section class="sectie" id="taalvragers">
+    <h2><span class="icoon">🗣️</span> Taalvragers gezocht!</h2>
+    <p>Stichting TaalContact Borculo is constant op zoek naar nieuwe Taalvragers. Naast aanmeldingen via de Gemeente Berkelland, Interbeek en Fijnder, melden ook huidige taalvragers hun vrienden en kennissen aan.</p>
+    <p>Om hen hierbij te ondersteunen hebben we wervingsflyers ontwikkeld in meerdere talen. Deze zijn geplastificeerd op strategische plaatsen opgehangen en liggen ook bij TaalContact voor het meenemen.</p>
+
+    <h3>Beschikbare talen</h3>
+    <div class="talen-grid">
+      <span class="taal-badge">🇳🇱 Nederlands</span>
+      <span class="taal-badge">🇬🇧 Engels</span>
+      <span class="taal-badge">🇹🇷 Turks</span>
+      <span class="taal-badge">🇸🇦 Arabisch</span>
+      <span class="taal-badge">🇪🇷 Eritrees</span>
+      <span class="taal-badge">🌍 Koerdisch</span>
+      <span class="taal-badge">🇵🇱 Pools</span>
+    </div>
+
+    <div class="formulieren-grid" style="margin-top:1.5rem;">
+      <a href="https://taalcontactborculo.nl/taalvragers-gezocht/taalvragers-brochure/" target="_blank" rel="noopener" class="formulier-link">
+        <div class="pdf-icoon">📄</div>
+        <div>
+          Brochure – Nederlands, Engels, Turks &amp; Arabisch
+          <span class="ext">BROCHURE</span>
+        </div>
+      </a>
+      <a href="https://taalcontactborculo.nl/taalvragers-gezocht/taalvragers-brochures/" target="_blank" rel="noopener" class="formulier-link">
+        <div class="pdf-icoon">📄</div>
+        <div>
+          Brochure – Nederlands, Eritrees, Koerdisch &amp; Pools
+          <span class="ext">BROCHURE</span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- ══ ALGEMENE INFORMATIE ══ -->
+  <section class="sectie" id="info">
+    <h2><span class="icoon">ℹ️</span> Algemene Informatie</h2>
+
+    <div class="info-grid">
+      <div class="info-kaart">
+        <h4>Stichtingsgegevens</h4>
+        <p><strong>Naam:</strong> Stichting TaalContact Borculo</p>
+        <p><strong>Opgericht:</strong> 23 september 2022</p>
+        <p><strong>KvK-nummer:</strong> 88016773</p>
+        <p><strong>RSIN/Fiscaal:</strong> 864477727</p>
+        <p><strong>IBAN:</strong> NL73 RBRB 8837 350 71</p>
+      </div>
+
+      <div class="info-kaart">
+        <h4>Secretariaat &amp; Contact</h4>
+        <p><strong>Correspondentie:</strong><br>Lebbenbrugdijk 13, 7271 SB Borculo</p>
+        <p><strong>Telefoon:</strong> 06 5112 8580 (voorzitter)</p>
+        <p><strong>E-mail:</strong> <a href="mailto:info@taalcontactborculo.nl">info@taalcontactborculo.nl</a></p>
+        <p><strong>Website:</strong> <a href="https://www.taalcontactborculo.nl" target="_blank" rel="noopener">www.taalcontactborculo.nl</a></p>
+        <p><strong>Facebook:</strong> <a href="https://www.facebook.com/TaalContactBorculo" target="_blank" rel="noopener">TaalContactBorculo</a></p>
+      </div>
+
+      <div class="info-kaart">
+        <h4>Locatie &amp; Bijeenkomsten</h4>
+        <p><strong>Adres:</strong><br>De Instuif (PG Diaconie De Wijngaard)<br>Muraltplein 33A, 7271 AT Borculo</p>
+        <p><strong>Donderdagochtend:</strong> 09:30 – 11:00 uur</p>
+        <p><strong>Donderdagavond:</strong> 19:00 – 20:30 uur</p>
+      </div>
+
+      <div class="info-kaart">
+        <h4>Bestuur</h4>
+        <p><strong>Voorzitter:</strong> de heer Jeroen Jorna</p>
+        <p><strong>Secretaris:</strong> mevrouw S. Franck – Modderkolk</p>
+        <p><strong>Penningmeester:</strong> mevrouw Lobke Rensink</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ FORMULIEREN ══ -->
+  <section class="sectie" id="formulieren">
+    <h2><span class="icoon">📂</span> Formulieren</h2>
+    <p>Hieronder een overzicht van de formulieren en documenten die wij ter beschikking hebben van onze vrijwilligers.</p>
+
+    <!-- 
+      ╔═══════════════════════════════════════════════════════════════╗
+      ║  PDF-BESTANDEN AANPASSEN                                      ║
+      ║  Vervang de href-waarden hieronder door de juiste pad naar    ║
+      ║  jouw eigen PDF-bestanden, bijv: href="pdf/aannamebeleid.pdf" ║
+      ╚═══════════════════════════════════════════════════════════════╝
+    -->
+    <div class="formulieren-grid">
+
+      <a href="pdf/Aannamebeleid-Stichting-TaalContact-Borculo.pdf" class="formulier-link" target="_blank">
+        <div class="pdf-icoon">📕</div>
+        <div>Aannamebeleid<span class="ext">PDF</span></div>
+      </a>
+
+      <a href="pdf/Brief-lief-en-leed-potje.pdf" class="formulier-link" target="_blank">
+        <div class="pdf-icoon">📕</div>
+        <div>Brief lief-en-leed-potje<span class="ext">PDF</span></div>
+      </a>
+
+      <a href="pdf/Gedragscode-Stichting-TaalContact-Borculo.pdf" class="formulier-link" target="_blank">
+        <div class="pdf-icoon">📕</div>
+        <div>Gedragscode<span class="ext">PDF</span></div>
+      </a>
+
+      <a href="pdf/Inschrijfformulier-nieuwe-vrijwilligers.pdf" class="formulier-link" target="_blank">
+        <div class="pdf-icoon">📕</div>
+        <div>Inschrijfformulier nieuwe vrijwilligers<span class="ext">PDF</span></div>
+      </a>
+
+      <a href="pdf/Welkomstbrief-nieuwe-vrijwilligers.pdf" class="formulier-link" target="_blank">
+        <div class="pdf-icoon">📕</div>
+        <div>Welkomstbrief nieuwe vrijwilligers<span class="ext">PDF</span></div>
+      </a>
+
+      <a href="pdf/Declaratieformulier-Reis-of-Onkosten.pdf" class="formulier-link" target="_blank">
+        <div class="pdf-icoon">📕</div>
+        <div>Declaratieformulier reis- of onkosten<span class="ext">PDF</span></div>
+      </a>
+
+      <a href="pdf/Oprichtingsstatuten-Stichting-TaalContact-Borculo.pdf" class="formulier-link" target="_blank">
+        <div class="pdf-icoon">📕</div>
+        <div>Oprichtingsstatuten<span class="ext">PDF</span></div>
+      </a>
+
+      <a href="pdf/De-grenzen-van-een-taalcoach.pdf" class="formulier-link" target="_blank">
+        <div class="pdf-icoon">📕</div>
+        <div>De grenzen van een taalcoach<span class="ext">PDF</span></div>
+      </a>
+
+    </div>
+
+    <p style="margin-top:1.5rem; font-size:.9rem; color:var(--grijs);">
+      💡 <em>Om een PDF te openen klikt u op de naam. Sla uw eigen PDF-bestanden op in een map genaamd <strong>pdf/</strong> naast dit HTML-bestand.</em>
+    </p>
+  </section>
+
+</main>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <p>© 2025 Stichting TaalContact Borculo &nbsp;|&nbsp; KvK 88016773 &nbsp;|&nbsp;
+    <a href="mailto:info@taalcontactborculo.nl">info@taalcontactborculo.nl</a>
+  </p>
+  <p style="margin-top:.5rem;">
+    <a href="https://www.facebook.com/TaalContactBorculo" target="_blank" rel="noopener">Facebook</a>
+    &nbsp;|&nbsp; Muraltplein 33A, 7271 AT Borculo
+  </p>
+</footer>
+
+<script>
+  function toggleMenu() {
+    document.getElementById('mobileNav').classList.toggle('open');
+  }
+  // Highlight active nav link on scroll
+  const secties = document.querySelectorAll('.sectie');
+  const navLinks = document.querySelectorAll('nav a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    secties.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 90) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+    });
+  });
+</script>
+
+</body>
+</html>
